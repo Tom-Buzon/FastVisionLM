@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>fast_vlm_vision — FastVLM‑0.5B</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>fast_vlm_vision</h1>
+    <p class="sub">Image → description via <code>apple/FastVLM-0.5B</code></p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Upload</h2>
+      <div id="drop" class="drop">
+        <input type="file" id="file" accept="image/*" />
+        <p>Drop an image here or click to choose</p>
+      </div>
+      <img id="preview" class="preview hidden" alt="preview"/>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Prompt</h2>
+        <textarea id="prompt" rows="4" placeholder="Leave empty to use the server's default prompt"></textarea>
+        <div class="row">
+          <label>max_new_tokens <input type="number" id="max_new_tokens" value="128" min="1" max="1024"></label>
+          <label>temperature <input type="number" id="temperature" step="0.05" value="0" min="0" max="2"></label>
+          <label>top_p <input type="number" id="top_p" step="0.05" value="0.95" min="0" max="1"></label>
+        </div>
+        <button id="run">Describe</button>
+      </div>
+
+      <div class="card">
+        <h2>Default prompt</h2>
+        <p class="note">This updates the server default, persisted in <code>/app/data/config.json</code>.</p>
+        <textarea id="cfg_default" rows="2" placeholder="e.g. Describe in French in 2 concise sentences."></textarea>
+        <div class="row">
+          <label>max_new_tokens <input type="number" id="cfg_mnt" value="128"></label>
+          <label>temperature <input type="number" id="cfg_temp" step="0.05" value="0"></label>
+          <label>top_p <input type="number" id="cfg_top_p" step="0.05" value="0.95"></label>
+        </div>
+        <button id="save_cfg">Save</button>
+      </div>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>Result</h2>
+      <pre id="json"></pre>
+      <div class="actions">
+        <button id="copy">Copy JSON</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>API: <a href="/docs" target="_blank" rel="noreferrer">Swagger</a> • Model: <code>apple/FastVLM-0.5B</code> • License: apple-amlr (non‑commercial)</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
